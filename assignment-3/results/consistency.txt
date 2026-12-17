@@ -1,0 +1,6 @@
+[PASS] HTTP idempotency: 1 distinct job id(s); status codes {200: 29, 201: 1}; answered by {'C': 10, 'A': 11, 'B': 9}
+[PASS] gRPC idempotency: 1 distinct job id(s); 1 creation(s), 29 replay(s); answered by {'C': 10, 'B': 10, 'A': 10}
+[PASS] cross-replica visibility: 30/30 reads found the job; served by {'C': 12, 'A': 8, 'B': 10}
+[PASS] shared rate limit: statuses [400, 400, 400, 400, 400, 429, 429, 429] from replicas ['A', 'A', 'B', 'B', 'A', 'C', 'B', 'B'] (limit is 5 per 60 s in TOTAL)
+[PASS] worker claim: 'job_started' logged 1 time(s), by replica(s) ['B']
+ALL CHECKS PASSED

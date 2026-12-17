@@ -1,0 +1,36 @@
+# Prometheus scrapes EVERY replica and Envoy DIRECTLY, by name on the Docker network.
+# It never goes through Envoy's load-balanced route: if it did, each scrape would land on
+# a different replica and no per-replica series could be built.
+#
+# The `replica` label is attached here, per target. A = a3-app-1, B = a3-app-2, C = a3-app-3
+# (the same mapping the replicas use to work out their own ID). There are only three values,
+# so this label is bounded; job ids, trace ids etc. are never used as labels.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: app_http            # Flask app metrics (HTTP), port 5000
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["a3-app-1:5000"]
+        labels: {replica: "A"}
+      - targets: ["a3-app-2:5000"]
+        labels: {replica: "B"}
+      - targets: ["a3-app-3:5000"]
+        labels: {replica: "C"}
+
+  - job_name: app_grpc            # gRPC server metrics, port 8001
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["a3-app-1:8001"]
+        labels: {replica: "A"}
+      - targets: ["a3-app-2:8001"]
+        labels: {replica: "B"}
+      - targets: ["a3-app-3:8001"]
+        labels: {replica: "C"}
+
+  - job_name: envoy               # Envoy's own admin endpoint
+    metrics_path: /stats/prometheus
+    static_configs:
+      - targets: ["envoy:9901"]

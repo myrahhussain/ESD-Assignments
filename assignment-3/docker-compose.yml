@@ -1,0 +1,116 @@
+# Assignment 3: three replicas of the invoice service behind Envoy, with metrics and logs.
+#
+#   docker compose up -d --build --scale app=3
+#
+# The three replicas are the containers a3-app-1 (= A), a3-app-2 (= B) and a3-app-3 (= C).
+# They are NOT published on the host: the only way in is Envoy (8080 HTTP, 8081 gRPC).
+name: a3
+
+services:
+  app:
+    build: .
+    image: a3-invoice-app
+    deploy:
+      replicas: 3
+    environment:
+      REPLICA_CONTAINERS: a3-app-1,a3-app-2,a3-app-3   # how a replica finds out whether it is A, B or C
+      REPLICA_IDS: A,B,C
+      JOB_DB_PATH: /data/jobs.db        # shared by all replicas (named volume appdata)
+      INVOICE_DIR: /data/invoices       # shared, so any replica can serve any invoice
+      DELAY_FILE: /data/delay.json      # used by set_delay.py in the least-request experiment
+      LOG_DIR: /logs                    # one file per replica: /logs/app-A.log ...
+    volumes:
+      - appdata:/data
+      - applogs:/logs
+    restart: "no"
+
+  envoy:
+    image: envoyproxy/envoy:v1.31.2
+    command: ["-c", "/etc/envoy/envoy.yaml", "--disable-hot-restart", "--log-level", "info"]
+    environment:
+      ENVOY_UID: "0"                    # lets Envoy write its access log into the named volume
+      ENVOY_GID: "0"
+    volumes:
+      - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - envoylogs:/var/log/envoy
+    ports:
+      - "8080:8080"                     # HTTP through the load balancer
+      - "8081:8081"                     # gRPC through the load balancer
+      - "9901:9901"                     # Envoy admin + /stats/prometheus
+    depends_on:
+      - app
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"        # no login needed on localhost
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.0
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.15.0
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]   # config comes from a Windows bind mount
+    volumes:
+      - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - applogs:/logs:ro
+      - envoylogs:/envoy_logs:ro
+      - filebeatdata:/usr/share/filebeat/data
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+volumes:
+  appdata:
+  applogs:
+  envoylogs:
+  promdata:
+  grafanadata:
+  esdata:
+  filebeatdata:

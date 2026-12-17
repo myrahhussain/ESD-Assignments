@@ -1,0 +1,389 @@
+{
+  "label": "failure",
+  "interface": "http",
+  "target_rate_per_s": 50.0,
+  "duration_s": 70.0,
+  "requests_sent": 3500,
+  "successes": 3427,
+  "failures": 73,
+  "failure_kinds": {
+    "HTTP 503": 73
+  },
+  "achieved_send_rate_per_s": 50.0,
+  "max_send_lag_ms": 63.4,
+  "client_latency_ms_all": {
+    "mean": 14.94,
+    "p50": 3.78,
+    "p90": 5.99,
+    "p95": 7.81,
+    "p99": 473.43,
+    "max": 1006.77
+  },
+  "client_latency_ms_success": {
+    "p50": 3.77,
+    "p95": 6.96
+  },
+  "per_replica_successes": {
+    "A": 1376,
+    "B": 669,
+    "C": 1382
+  },
+  "per_replica_share_pct": {
+    "A": 40.2,
+    "B": 19.5,
+    "C": 40.3
+  },
+  "timeline_per_second": {
+    "0": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "1": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "2": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "3": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "4": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "5": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "6": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "7": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "8": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "9": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "10": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "11": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "12": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "13": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "14": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "15": {
+      "sent": 50,
+      "ok": 48,
+      "failed": 2
+    },
+    "16": {
+      "sent": 50,
+      "ok": 31,
+      "failed": 19
+    },
+    "17": {
+      "sent": 50,
+      "ok": 35,
+      "failed": 15
+    },
+    "18": {
+      "sent": 50,
+      "ok": 32,
+      "failed": 18
+    },
+    "19": {
+      "sent": 50,
+      "ok": 35,
+      "failed": 15
+    },
+    "20": {
+      "sent": 50,
+      "ok": 46,
+      "failed": 4
+    },
+    "21": {
+      "sent": 49,
+      "ok": 49,
+      "failed": 0
+    },
+    "22": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "23": {
+      "sent": 51,
+      "ok": 51,
+      "failed": 0
+    },
+    "24": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "25": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "26": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "27": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "28": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "29": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "30": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "31": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "32": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "33": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "34": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "35": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "36": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "37": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "38": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "39": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "40": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "41": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "42": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "43": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "44": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "45": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "46": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "47": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "48": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "49": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "50": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "51": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "52": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "53": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "54": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "55": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "56": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "57": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "58": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "59": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "60": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "61": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "62": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "63": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "64": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "65": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "66": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "67": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "68": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    },
+    "69": {
+      "sent": 50,
+      "ok": 50,
+      "failed": 0
+    }
+  },
+  "grpc_channels": null
+}

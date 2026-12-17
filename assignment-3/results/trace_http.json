@@ -1,0 +1,29 @@
+{
+  "search": "trace_id : \"f46df7e7-16eb-489b-b81a-f178670df416\"",
+  "events": [
+    {
+      "log_source": "app",
+      "app_service": "invoice_job_queue",
+      "trace_id": "f46df7e7-16eb-489b-b81a-f178670df416",
+      "replica": "C",
+      "method": "GET",
+      "endpoint": "/jobs/<job_id>",
+      "status": 200,
+      "duration_ms": 0.54,
+      "event_type": "http_request",
+      "message": "http_request"
+    },
+    {
+      "log_source": "envoy",
+      "app_service": "envoy",
+      "iface": "http",
+      "trace_id": "f46df7e7-16eb-489b-b81a-f178670df416",
+      "replica": "C",
+      "method": "GET",
+      "path": "/jobs/89b1c4bf-2b0a-4b2c-8eec-6fe0200e53a1",
+      "response_code": 200,
+      "duration_ms": 1,
+      "upstream_host": "172.18.0.4:5000"
+    }
+  ]
+}

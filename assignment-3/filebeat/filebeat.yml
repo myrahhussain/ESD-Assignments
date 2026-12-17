@@ -1,0 +1,41 @@
+# Ships TWO kinds of JSON-lines logs to Elasticsearch:
+#   /logs/app-<replica>.log     each replica's own events      (log_source: app)
+#   /envoy_logs/access.log      Envoy's per-request access log  (log_source: envoy)
+# Both carry the same `trace_id` (Envoy's x-request-id) and a `replica` field, which is what
+# lets one search return the Envoy event together with the replica's event.
+filebeat.inputs:
+  - type: filestream
+    id: a3-app-logs
+    paths:
+      - /logs/app-*.log
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+    fields:
+      log_source: app
+    fields_under_root: true
+
+  - type: filestream
+    id: a3-envoy-logs
+    paths:
+      - /envoy_logs/access.log
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+    fields:
+      log_source: envoy
+    fields_under_root: true
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "a3-logs-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template.name: "a3-logs"
+setup.template.pattern: "a3-logs-*"
+
+logging.level: info

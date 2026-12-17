@@ -1,0 +1,29 @@
+{
+  "search": "trace_id : \"b4664eee-2470-4827-92ea-70cda2db19e9\"",
+  "events": [
+    {
+      "log_source": "app",
+      "app_service": "invoice_job_queue_grpc",
+      "trace_id": "b4664eee-2470-4827-92ea-70cda2db19e9",
+      "replica": "A",
+      "method": "SubmitJob",
+      "grpc_code": "OK",
+      "duration_ms": 0.71,
+      "event_type": "job_replayed",
+      "message": "gRPC idempotent replay"
+    },
+    {
+      "log_source": "envoy",
+      "app_service": "envoy",
+      "iface": "grpc",
+      "trace_id": "b4664eee-2470-4827-92ea-70cda2db19e9",
+      "replica": "A",
+      "method": "POST",
+      "path": "/invoicequeue.v1.JobService/SubmitJob",
+      "response_code": 200,
+      "grpc_status": "OK",
+      "duration_ms": 2,
+      "upstream_host": "172.18.0.7:50051"
+    }
+  ]
+}

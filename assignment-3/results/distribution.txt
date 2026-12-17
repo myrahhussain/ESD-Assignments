@@ -1,0 +1,12 @@
+﻿Client side (loadtest.py, who answered):
+
+served by     : A: 100 (33.3%)   B: 100 (33.3%)   C: 100 (33.3%)
+
+
+
+served by     : A: 100 (33.3%)   B: 100 (33.3%)   C: 100 (33.3%)
+
+
+Envoy access log in Elasticsearch (log_search.py distribution):
+HTTP  Envoy access log, last 2 min: B: 101 (33.6%)   A: 100 (33.2%)   C: 100 (33.2%)   total 301
+GRPC  Envoy access log, last 2 min: A: 101 (33.6%)   B: 100 (33.2%)   C: 100 (33.2%)   total 301
